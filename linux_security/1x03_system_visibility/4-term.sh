@@ -1,2 +1,2 @@
 #!/bin/bash
-kill -15 $1
+kill -SIGTERM "$1"
