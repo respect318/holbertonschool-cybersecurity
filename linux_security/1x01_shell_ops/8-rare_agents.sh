@@ -1,3 +1,2 @@
 #!/bin/bash
-awk -F\" '{print $(NF-1)}' "$1" | sort | uniq -c | awk '$1 < 10 {$1=""; sub(/^ +/,""); print}' | head -n2
-
+awk -F'"' '{c[$6]++} END{for(u in c) if(c[u]<10) print u}' "$1" | sort
